@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Alex Ramirez</title>
+  <meta name="description" content="Get in touch with Alex Ramirez for PhD opportunities, research collaborations, or project discussions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">AR</div>
+        <a href="mailto:alex.ramirez@university.edu" class="nav-email">alex.ramirez@university.edu</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="portfolio.html">Projects</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="assets/docs/resume.pdf" target="_blank" class="nav-resume">Resume</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTACT -->
+  <section class="section" style="padding-top: calc(var(--nav-height) + 50px);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Let's Connect!</h2>
+        <p>I'm actively seeking PhD positions starting Fall 2027. Feel free to reach out about research collaborations, opportunities, or just to say hello.</p>
+      </div>
+
+      <div class="contact-grid fade-in">
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="interest">Area of Interest</label>
+              <select id="interest" name="interest" required>
+                <option value="" disabled selected>Choose an area...</option>
+                <option value="phd">PhD Opportunity</option>
+                <option value="research">Research Collaboration</option>
+                <option value="project">Project Discussion</option>
+                <option value="mentorship">Mentorship</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about the opportunity or what you'd like to discuss..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100;">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+            <div class="form-status"></div>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-user"></i></div>
+            <div>
+              <p style="color: var(--text); font-weight: 600;">Alex Ramirez</p>
+              <p>Undergraduate Researcher</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <a href="mailto:alex.ramirez@university.edu">alex.ramirez@university.edu</a>
+              <p>Typically responds within 24 hours</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <a href="tel:+15551234567">+1 (555) 123-4567</a>
+              <p>Available Mon–Fri, 9am–5pm EST</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <p style="color: var(--text); font-weight: 500;">State University</p>
+              <p>Department of Computer Science</p>
+            </div>
+          </div>
+
+          <div class="contact-social">
+            <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://scholar.google.com/" target="_blank" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">AR</div>
+          <p>Undergraduate researcher passionate about AI and seeking to make a meaningful impact through PhD research.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="portfolio.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="mailto:alex.ramirez@university.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 All rights reserved by Alex Ramirez.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

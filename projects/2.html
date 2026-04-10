@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Few-Shot Medical Object Detection | Alex Ramirez</title>
+  <meta name="description" content="Meta-learning framework for detecting rare pathologies in chest X-rays with minimal labeled examples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">AR</div>
+        <a href="mailto:alex.ramirez@university.edu" class="nav-email">alex.ramirez@university.edu</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Me</a></li>
+        <li><a href="../portfolio.html">Projects</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../assets/docs/resume.pdf" target="_blank" class="nav-resume">Resume</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top: calc(var(--nav-height) + 20px);">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>&rsaquo;</span>
+        <a href="../portfolio.html">Projects</a> <span>&rsaquo;</span>
+        <span style="color: var(--text);">Few-Shot Medical Object Detection</span>
+      </div>
+
+      <h1 style="margin-bottom: 32px;">Few-Shot Object Detection in Medical Imaging</h1>
+
+      <div class="project-detail">
+        <!-- Main Content -->
+        <div class="project-content">
+
+          <h2>Project Overview</h2>
+          <p>
+            Detecting rare pathologies in medical images is challenging because labeled examples are scarce and expensive to annotate. This project develops a meta-learning framework that can detect previously unseen pathologies in chest X-rays with as few as 5 labeled examples, enabling rapid deployment for new disease detection tasks.
+          </p>
+
+          <h2>Key Features</h2>
+          <ul>
+            <li>Prototypical network-based few-shot detection built on top of Detectron2</li>
+            <li>Custom episodic training strategy with class-balanced sampling</li>
+            <li>Support for 1-shot, 5-shot, and 10-shot detection scenarios</li>
+            <li>Domain-specific pre-training on ChestX-ray14 dataset (112,120 images)</li>
+            <li>IRB-approved evaluation on clinical data from university hospital</li>
+          </ul>
+
+          <h2>Methodology</h2>
+          <p>
+            We adapted the Detectron2 framework with a prototypical network head that learns a metric space where detection is performed by computing distances to class prototypes. The backbone (ResNet-50) was first pre-trained on ChestX-ray14 for domain adaptation, then the full model was trained episodically.
+          </p>
+          <p>
+            Each training episode samples a "support set" (k labeled examples of a pathology) and a "query set" (images to detect the pathology in). The model learns to build prototypes from the support set and match query regions against them. We found that augmenting episodes with hard negatives (healthy regions that resemble pathologies) was critical for reducing false positives.
+          </p>
+
+          <h2>Technical Implementation</h2>
+          <p>
+            The detection pipeline uses a Region Proposal Network (RPN) to generate candidate regions, which are then classified via prototype matching. We implemented a custom <code>FewShotROIHead</code> in Detectron2 that replaces the standard classification head with cosine-similarity scoring against support prototypes.
+          </p>
+          <p>
+            Data preprocessing included CLAHE contrast enhancement, lung field segmentation for ROI focusing, and online augmentation (rotation, flip, elastic deformation). The model was trained on 2x A100 GPUs for 80,000 iterations with a cosine learning rate schedule.
+          </p>
+
+          <h2>Results & Performance</h2>
+          <ul>
+            <li>5-shot mAP: 72.3% across 8 pathology classes (vs. 45.1% for fine-tuned baseline)</li>
+            <li>1-shot mAP: 58.7% — still clinically useful for screening applications</li>
+            <li>10-shot mAP: 79.1% — approaching fully supervised performance (84.2%)</li>
+            <li>False positive rate reduced by 34% with hard negative mining</li>
+            <li>Inference time: 120ms per X-ray on a single V100 GPU</li>
+          </ul>
+
+          <h2>Applications</h2>
+          <ul>
+            <li>Rapid deployment for detecting novel diseases in pandemic scenarios</li>
+            <li>Assisting radiologists in low-resource clinical settings</li>
+            <li>Active learning pipelines for efficient medical image annotation</li>
+            <li>Transfer to other imaging modalities (CT, MRI) with minimal adaptation</li>
+          </ul>
+
+          <h2>Conclusion</h2>
+          <p>
+            This work demonstrates that meta-learning approaches can dramatically reduce the annotation burden for medical object detection while maintaining clinically relevant performance. The results were presented at the MICCAI 2026 Workshop on Medical Image Learning with Limited and Noisy Data, co-authored with Prof. James Liu.
+          </p>
+
+          <h3 style="margin-top: 32px;">Tech Stack</h3>
+          <div class="card-tags" style="margin-top: 12px;">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Detectron2</span>
+            <span class="tag">MONAI</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">W&B</span>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; gap: 12px;">
+            <a href="https://github.com/" target="_blank" class="btn btn-github"><i class="fab fa-github"></i> View on GitHub</a>
+            <a href="#" class="btn btn-outline"><i class="fas fa-file-pdf"></i> Read Paper</a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="project-sidebar">
+          <div class="project-info-box">
+            <h4>Project Information</h4>
+            <div class="info-row">
+              <span class="info-label">Category</span>
+              <span class="info-value">Research</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Duration</span>
+              <span class="info-value">8 months</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Completed</span>
+              <span class="info-value">Dec 2025</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Institution</span>
+              <span class="info-value">State University</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Advisor</span>
+              <span class="info-value">Prof. James Liu</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Venue</span>
+              <span class="info-value">MICCAI 2026 Workshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Projects -->
+      <div class="related-projects" style="margin-top: 60px; margin-bottom: 60px;">
+        <h2 style="margin-bottom: 24px;">Related Projects</h2>
+        <div class="related-grid">
+          <div class="card project-card">
+            <div class="card-img">
+              <div class="placeholder-icon"><i class="fas fa-brain"></i></div>
+            </div>
+            <div class="card-body">
+              <h3>Adaptive Summarization with LLMs</h3>
+              <p>RAG system for length-adaptive scientific paper summarization.</p>
+              <a href="1.html" class="btn btn-sm btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="card project-card">
+            <div class="card-img">
+              <div class="placeholder-icon"><i class="fas fa-image"></i></div>
+            </div>
+            <div class="card-body">
+              <h3>ViT-Based Image Classifier</h3>
+              <p>Vision Transformer for fine-grained image classification.</p>
+              <a href="../portfolio.html" class="btn btn-sm btn-primary">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Questions About This Project?</h2>
+      <p>I'd love to discuss the technical details or potential collaborations.</p>
+      <a href="../contact.html" class="btn btn-primary">Contact Me <i class="fas fa-paper-plane"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">AR</div>
+          <p>Undergraduate researcher passionate about AI and seeking to make a meaningful impact through PhD research.</p>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../portfolio.html">Projects</a>
+          <a href="../publications.html">Publications</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="mailto:alex.ramirez@university.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 All rights reserved by Alex Ramirez.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Alex Ramirez</title>
+  <meta name="description" content="Research and engineering projects by Alex Ramirez in ML, NLP, and Computer Vision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">AR</div>
+        <a href="mailto:alex.ramirez@university.edu" class="nav-email">alex.ramirez@university.edu</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="portfolio.html">Projects</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="assets/docs/resume.pdf" target="_blank" class="nav-resume">Resume</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROJECTS -->
+  <section class="section" style="padding-top: calc(var(--nav-height) + 50px);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>My Projects</h2>
+        <p>Research explorations and engineering builds across AI, NLP, and Computer Vision</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs fade-in">
+        <button class="filter-tab active" data-category="all">All</button>
+        <button class="filter-tab" data-category="research">Research</button>
+        <button class="filter-tab" data-category="ai">AI / ML</button>
+        <button class="filter-tab" data-category="nlp">NLP</button>
+        <button class="filter-tab" data-category="vision">Computer Vision</button>
+        <button class="filter-tab" data-category="web">Web / Software</button>
+      </div>
+
+      <!-- Project Grid -->
+      <div class="project-grid">
+
+        <!-- Project 1 -->
+        <div class="card project-card fade-in" data-category="research">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-brain"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Adaptive Summarization with LLMs</h3>
+            <p>RAG system that produces length-adaptive summaries of scientific papers using fine-tuned language models and custom retrieval.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">FAISS</span>
+            </div>
+            <div class="card-links">
+              <a href="projects/1.html" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card project-card fade-in" data-category="research">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Few-Shot Medical Object Detection</h3>
+            <p>Meta-learning framework for detecting rare pathologies in chest X-rays with minimal labeled examples using prototypical networks.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">MONAI</span>
+              <span class="tag">Detectron2</span>
+            </div>
+            <div class="card-links">
+              <a href="projects/2.html" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card project-card fade-in" data-category="nlp">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-comments"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Multilingual Sentiment Pipeline</h3>
+            <p>End-to-end NLP pipeline for cross-lingual sentiment classification supporting 12 languages with transformer fine-tuning.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">HuggingFace</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="card project-card fade-in" data-category="ai">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-robot"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Building a Transformer from Scratch</h3>
+            <p>A clean, annotated implementation of the Transformer architecture from "Attention Is All You Need" with training on WMT-14.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">NumPy</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="card project-card fade-in" data-category="vision">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-image"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>ViT-Based Image Classifier</h3>
+            <p>Vision Transformer fine-tuned on custom datasets for fine-grained image classification with attention visualization.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">HuggingFace</span>
+              <span class="tag">Gradio</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="card project-card fade-in" data-category="nlp">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-file-alt"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Research Paper Q&A Bot</h3>
+            <p>An LLM-powered chatbot for asking questions over uploaded research PDFs using vector embeddings and chain-of-thought prompting.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">ChromaDB</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 7 -->
+        <div class="card project-card fade-in" data-category="ai">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-chart-line"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Reinforcement Learning for Game AI</h3>
+            <p>Implemented DQN and PPO agents to play Atari games, with ablation studies on reward shaping and network architectures.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">Gymnasium</span>
+              <span class="tag">W&B</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 8 -->
+        <div class="card project-card fade-in" data-category="web">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-globe"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Data Quality Dashboard</h3>
+            <p>Internal monitoring dashboard built during internship for tracking ETL pipeline health and data quality metrics in real-time.</p>
+            <div class="card-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">D3.js</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 9 -->
+        <div class="card project-card fade-in" data-category="vision">
+          <div class="card-img">
+            <div class="placeholder-icon"><i class="fas fa-video"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Real-Time Object Tracking</h3>
+            <p>YOLO + DeepSORT-based multi-object tracker optimized for edge deployment on Jetson Nano with 24 FPS inference.</p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">YOLOv8</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">TensorRT</span>
+            </div>
+            <div class="card-links">
+              <a href="#" class="btn btn-sm btn-primary">Details</a>
+              <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container fade-in">
+      <h2>Interested in Collaborating?</h2>
+      <p>I'm always open to discussing new research ideas and potential collaborations.</p>
+      <a href="contact.html" class="btn btn-primary">Let's Talk <i class="fas fa-paper-plane"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">AR</div>
+          <p>Undergraduate researcher passionate about AI and seeking to make a meaningful impact through PhD research.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="portfolio.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="mailto:alex.ramirez@university.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 All rights reserved by Alex Ramirez.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

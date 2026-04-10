@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications | Alex Ramirez</title>
+  <meta name="description" content="Academic publications by Alex Ramirez in NLP, Machine Learning, and Medical AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">AR</div>
+        <a href="mailto:alex.ramirez@university.edu" class="nav-email">alex.ramirez@university.edu</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="portfolio.html">Projects</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="assets/docs/resume.pdf" target="_blank" class="nav-resume">Resume</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PUBLICATIONS -->
+  <section class="section" style="padding-top: calc(var(--nav-height) + 50px);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Academic Publications</h2>
+        <p>Research papers published in and submitted to peer-reviewed venues</p>
+      </div>
+
+      <!-- Publication 1 -->
+      <div class="card pub-card fade-in">
+        <span class="pub-type">Conference (Submitted)</span>
+        <h3 class="pub-title">Adaptive Retrieval-Augmented Summarization for Scientific Literature with Controllable Length</h3>
+        <p class="pub-authors"><strong>Alex Ramirez</strong>, Sarah Chen</p>
+        <p class="pub-venue">ACL 2027 Student Research Workshop (Under Review)</p>
+        <p class="pub-desc">
+          We present a RAG-based system that generates length-adaptive summaries of scientific papers using a fine-tuned Llama-3 model with custom retrieval strategies. The system achieves competitive performance with GPT-4 at 1/20th the cost while supporting multi-document summarization.
+        </p>
+        <div class="pub-actions">
+          <a href="#" class="btn btn-sm btn-outline"><i class="fas fa-file-pdf"></i> Preprint</a>
+          <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> Code</a>
+          <button class="btn btn-sm btn-outline btn-bibtex">BibTeX</button>
+        </div>
+        <div class="bibtex-block">@inproceedings{ramirez2027adaptive,
+  title={Adaptive Retrieval-Augmented Summarization for Scientific Literature with Controllable Length},
+  author={Ramirez, Alex and Chen, Sarah},
+  booktitle={Proceedings of the ACL 2027 Student Research Workshop},
+  year={2027},
+  note={Under Review}
+}</div>
+      </div>
+
+      <!-- Publication 2 -->
+      <div class="card pub-card fade-in">
+        <span class="pub-type">Workshop</span>
+        <h3 class="pub-title">Few-Shot Pathology Detection in Chest Radiographs via Prototypical Networks</h3>
+        <p class="pub-authors"><strong>Alex Ramirez</strong>, James Liu, Priya Patel</p>
+        <p class="pub-venue">MICCAI 2026 Workshop on Medical Image Learning with Limited and Noisy Data</p>
+        <p class="pub-desc">
+          We introduce a meta-learning framework for detecting rare pathologies in chest X-rays with as few as 5 labeled examples. Our prototypical network approach achieves 72.3 mAP in the 5-shot setting, outperforming fine-tuned baselines by 27.2 points.
+        </p>
+        <div class="pub-actions">
+          <a href="#" class="btn btn-sm btn-outline"><i class="fas fa-external-link-alt"></i> Paper</a>
+          <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> Code</a>
+          <a href="#" class="btn btn-sm btn-outline"><i class="fas fa-image"></i> Poster</a>
+          <button class="btn btn-sm btn-outline btn-bibtex">BibTeX</button>
+        </div>
+        <div class="bibtex-block">@inproceedings{ramirez2026fewshot,
+  title={Few-Shot Pathology Detection in Chest Radiographs via Prototypical Networks},
+  author={Ramirez, Alex and Liu, James and Patel, Priya},
+  booktitle={MICCAI 2026 Workshop on Medical Image Learning with Limited and Noisy Data},
+  year={2026},
+  pages={112--120}
+}</div>
+      </div>
+
+      <!-- Publication 3 -->
+      <div class="card pub-card fade-in">
+        <span class="pub-type" style="background: var(--text-muted);">Preprint</span>
+        <h3 class="pub-title">Cross-Lingual Sentiment Analysis with Adapter-Based Transfer Learning</h3>
+        <p class="pub-authors"><strong>Alex Ramirez</strong>, Wei Zhang</p>
+        <p class="pub-venue">arXiv Preprint (In Preparation for EMNLP 2027)</p>
+        <p class="pub-desc">
+          We propose an adapter-based approach for cross-lingual sentiment classification that supports 12 languages with a single model. Our method reduces per-language training data requirements by 80% while maintaining within 2% of monolingual model performance.
+        </p>
+        <div class="pub-actions">
+          <a href="#" class="btn btn-sm btn-outline"><i class="fas fa-file-pdf"></i> arXiv</a>
+          <a href="https://github.com/" target="_blank" class="btn btn-sm btn-github"><i class="fab fa-github"></i> Code</a>
+          <button class="btn btn-sm btn-outline btn-bibtex">BibTeX</button>
+        </div>
+        <div class="bibtex-block">@article{ramirez2027crosslingual,
+  title={Cross-Lingual Sentiment Analysis with Adapter-Based Transfer Learning},
+  author={Ramirez, Alex and Zhang, Wei},
+  journal={arXiv preprint arXiv:2027.xxxxx},
+  year={2027}
+}</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container fade-in">
+      <h2>Interested in Collaborating on Research?</h2>
+      <p>I'm always looking for opportunities to work on challenging problems in NLP and ML.</p>
+      <a href="contact.html" class="btn btn-primary">Get In Touch <i class="fas fa-paper-plane"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">AR</div>
+          <p>Undergraduate researcher passionate about AI and seeking to make a meaningful impact through PhD research.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="portfolio.html">Projects</a>
+          <a href="publications.html">Publications</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="mailto:alex.ramirez@university.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 All rights reserved by Alex Ramirez.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

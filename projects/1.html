@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Summarization with LLMs | Alex Ramirez</title>
+  <meta name="description" content="A retrieval-augmented generation system for length-adaptive scientific paper summarization.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-logo">AR</div>
+        <a href="mailto:alex.ramirez@university.edu" class="nav-email">alex.ramirez@university.edu</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Me</a></li>
+        <li><a href="../portfolio.html">Projects</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../assets/docs/resume.pdf" target="_blank" class="nav-resume">Resume</a></li>
+      </ul>
+      <div class="nav-social">
+        <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top: calc(var(--nav-height) + 20px);">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>&rsaquo;</span>
+        <a href="../portfolio.html">Projects</a> <span>&rsaquo;</span>
+        <span style="color: var(--text);">Adaptive Summarization with LLMs</span>
+      </div>
+
+      <h1 style="margin-bottom: 32px;">Adaptive Summarization with LLMs</h1>
+
+      <div class="project-detail">
+        <!-- Main Content -->
+        <div class="project-content">
+
+          <h2>Project Overview</h2>
+          <p>
+            Scientific literature is growing at an unprecedented pace, making it increasingly difficult for researchers to stay current with the latest findings. This project introduces a retrieval-augmented generation (RAG) system that produces length-adaptive summaries of scientific papers, allowing researchers to get the level of detail they need — from a one-sentence abstract to a comprehensive multi-paragraph overview.
+          </p>
+
+          <h2>Key Features</h2>
+          <ul>
+            <li>Custom FAISS indexing with hierarchical document chunking for multi-granularity retrieval</li>
+            <li>LoRA fine-tuned Llama-3 8B for controllable summary length via instruction prompting</li>
+            <li>Evaluation framework using ROUGE, BERTScore, and human preference ratings</li>
+            <li>Support for multi-document summarization across related papers</li>
+            <li>Interactive Streamlit demo for real-time paper upload and summarization</li>
+          </ul>
+
+          <h2>Methodology</h2>
+          <p>
+            The system uses a two-stage pipeline. In the first stage, uploaded papers are parsed, chunked using a sliding window with semantic boundary detection, and indexed into a FAISS vector store using Sentence-BERT embeddings. We experimented with flat, IVF, and HNSW indexing strategies, finding that HNSW provided the best recall-latency tradeoff.
+          </p>
+          <p>
+            In the second stage, retrieved chunks are fed to a fine-tuned Llama-3 model with explicit length control instructions. We created a custom training dataset of 5,000 paper-summary pairs at varying lengths by leveraging GPT-4 as a teacher model, then distilled this capability into Llama-3 using QLoRA.
+          </p>
+
+          <h2>Technical Implementation</h2>
+          <p>
+            The retrieval component processes PDFs using PyMuPDF for extraction and splits documents into overlapping chunks of 512 tokens. We embed chunks using <code>all-MiniLM-L6-v2</code> and store them in a FAISS HNSW index. At query time, we retrieve the top-k chunks (k varies with requested summary length) and rerank using a cross-encoder.
+          </p>
+          <p>
+            For generation, we fine-tuned Llama-3 8B using QLoRA (4-bit quantization) with a custom instruction format: <code>[SUMMARIZE length=short|medium|long] {context}</code>. Training was conducted on 4x A100 GPUs for 3 epochs with a learning rate of 2e-4.
+          </p>
+
+          <h2>Results & Performance</h2>
+          <ul>
+            <li>18% improvement in retrieval recall@10 over naive chunking baselines</li>
+            <li>ROUGE-L scores: Short (0.42), Medium (0.38), Long (0.35) — competitive with GPT-4 at 1/20th the cost</li>
+            <li>BERTScore F1 of 0.89 across all length settings</li>
+            <li>Human evaluation: 78% preference rate over baseline extractive methods</li>
+            <li>End-to-end latency: ~4.2 seconds for a 20-page paper on a single A100</li>
+          </ul>
+
+          <h2>Applications</h2>
+          <ul>
+            <li>Literature review acceleration for graduate students and researchers</li>
+            <li>Automated paper digest generation for lab reading groups</li>
+            <li>Integration with reference managers like Zotero for on-the-fly summaries</li>
+          </ul>
+
+          <h2>Conclusion</h2>
+          <p>
+            This project demonstrates that retrieval-augmented generation combined with controllable fine-tuning can produce high-quality, length-adaptive scientific summaries. The system shows strong potential for deployment in academic workflows and serves as the foundation for my ongoing senior thesis work with Prof. Sarah Chen.
+          </p>
+
+          <h3 style="margin-top: 32px;">Tech Stack</h3>
+          <div class="card-tags" style="margin-top: 12px;">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">FAISS</span>
+            <span class="tag">Llama-3</span>
+            <span class="tag">QLoRA</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Sentence-BERT</span>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; gap: 12px;">
+            <a href="https://github.com/" target="_blank" class="btn btn-github"><i class="fab fa-github"></i> View on GitHub</a>
+            <a href="#" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="project-sidebar">
+          <div class="project-info-box">
+            <h4>Project Information</h4>
+            <div class="info-row">
+              <span class="info-label">Category</span>
+              <span class="info-value">Research</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Duration</span>
+              <span class="info-value">6 months</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Completed</span>
+              <span class="info-value">Apr 2027</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Institution</span>
+              <span class="info-value">State University</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Advisor</span>
+              <span class="info-value">Prof. Sarah Chen</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Venue</span>
+              <span class="info-value">ACL SRW 2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Projects -->
+      <div class="related-projects" style="margin-top: 60px; margin-bottom: 60px;">
+        <h2 style="margin-bottom: 24px;">Related Projects</h2>
+        <div class="related-grid">
+          <div class="card project-card">
+            <div class="card-img">
+              <div class="placeholder-icon"><i class="fas fa-eye"></i></div>
+            </div>
+            <div class="card-body">
+              <h3>Few-Shot Medical Object Detection</h3>
+              <p>Meta-learning for rare pathology detection in chest X-rays.</p>
+              <a href="2.html" class="btn btn-sm btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="card project-card">
+            <div class="card-img">
+              <div class="placeholder-icon"><i class="fas fa-file-alt"></i></div>
+            </div>
+            <div class="card-body">
+              <h3>Research Paper Q&A Bot</h3>
+              <p>LLM-powered chatbot for querying uploaded research PDFs.</p>
+              <a href="../portfolio.html" class="btn btn-sm btn-primary">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Questions About This Project?</h2>
+      <p>I'd love to discuss the technical details or potential collaborations.</p>
+      <a href="../contact.html" class="btn btn-primary">Contact Me <i class="fas fa-paper-plane"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">AR</div>
+          <p>Undergraduate researcher passionate about AI and seeking to make a meaningful impact through PhD research.</p>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="../about.html">About</a>
+          <a href="../portfolio.html">Projects</a>
+          <a href="../publications.html">Publications</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="mailto:alex.ramirez@university.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 All rights reserved by Alex Ramirez.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
