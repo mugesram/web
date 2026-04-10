@@ -339,6 +339,110 @@ h4 { font-size: 1.15rem; }
 }
 
 /* ============================================
+   STATS SUMMARY
+   ============================================ */
+.stats-section {
+  padding: 40px 0;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  margin: 0 auto 10px;
+}
+
+.stat-number {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   AWARDS
+   ============================================ */
+.awards-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.award-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  transition: all var(--transition);
+}
+
+.award-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.award-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.award-content h4 {
+  margin-bottom: 4px;
+}
+
+.award-content p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.award-year {
+  font-size: 0.82rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ============================================
    BUTTONS
    ============================================ */
 .btn {
@@ -903,6 +1007,30 @@ h4 { font-size: 1.15rem; }
 }
 
 /* ============================================
+   VIDEO EMBED (responsive)
+   ============================================ */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  margin: 24px 0;
+  box-shadow: var(--shadow-md);
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ============================================
    PROJECT DETAIL PAGE
    ============================================ */
 .breadcrumb {
@@ -1254,6 +1382,14 @@ h4 { font-size: 1.15rem; }
 }
 
 @media (max-width: 768px) {
+  .stats-grid {
+    gap: 30px 40px;
+  }
+
+  .stat-number {
+    font-size: 1.8rem;
+  }
+
   .nav-links,
   .nav-social,
   .nav-email {

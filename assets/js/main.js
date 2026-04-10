@@ -100,6 +100,41 @@ if (fadeElements.length > 0) {
 }
 
 /* ============================================
+   STATS COUNTER ANIMATION
+   ============================================ */
+const statNumbers = document.querySelectorAll('.stat-number');
+
+if (statNumbers.length > 0) {
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          let current = 0;
+          const duration = 1500;
+          const step = Math.ceil(target / (duration / 30));
+
+          const counter = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(counter);
+            }
+            el.textContent = current + '+';
+          }, 30);
+
+          counterObserver.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  statNumbers.forEach(el => counterObserver.observe(el));
+}
+
+/* ============================================
    BACK TO TOP
    ============================================ */
 const backToTop = document.querySelector('.back-to-top');
